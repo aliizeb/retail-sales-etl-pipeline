@@ -1,0 +1,86 @@
+# Retail Sales ETL Pipeline - .gitignore
+
+# ============================================================================
+# SENSITIVE DATA - Never commit these!
+# ============================================================================
+*.env
+.env*
+config/secrets.yaml
+*.key
+*.pem
+
+# ============================================================================
+# DATA FILES - Don't upload large datasets
+# ============================================================================
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.json
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.xlsx
+data/processed/*.db
+
+# Keep directory structure but ignore content
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ============================================================================
+# LOG FILES
+# ============================================================================
+logs/*.log
+reports/*.json
+reports/*.html
+
+# Keep directory structure
+!logs/.gitkeep
+!reports/.gitkeep
+
+# ============================================================================
+# PYTHON
+# ============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Unit test / coverage reports
+htmlcov/
+.coverage
+.pytest_cache/

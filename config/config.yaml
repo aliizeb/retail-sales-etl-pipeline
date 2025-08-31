@@ -1,0 +1,36 @@
+# Minimal Configuration - No Column Validation
+
+data_sources:
+  input_file: "data/raw/online_sales_data.csv"  # Update with your exact filename
+  sheet_name: null
+
+processing:
+  chunk_size: 10000
+  date_format: "%Y-%m-%d"
+  remove_duplicates: true
+  handle_outliers: true
+  outlier_method: "iqr"
+
+quality_checks:
+  max_null_percentage: 0.50  # Allow up to 50% missing values
+  min_records: 10           # Minimum 10 records only
+  required_columns: []      # NO column validation - let it process any columns
+
+database:
+  type: "sqlite"
+  sqlite:
+    path: "data/processed/online_sales.db"
+    table_name: "sales_transactions"
+
+output:
+  export_csv: true
+  export_parquet: true
+  csv_path: "data/processed/online_sales_clean.csv"
+  parquet_path: "data/processed/online_sales_clean.parquet"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/etl_pipeline.log"
+  max_file_size_mb: 10
+  backup_count: 5
